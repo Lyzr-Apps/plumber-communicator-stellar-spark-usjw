@@ -1,0 +1,28 @@
+{
+  "agent_name": "Appointment Scheduler Agent",
+  "agent_id": "69a36e9bc46cc1fb2b57043a",
+  "description": "Creates calendar events for appointments, checks for free slots, and returns scheduling details to the Manager",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "event_created": "boolean",
+    "event_title": "string",
+    "event_date": "string",
+    "event_time": "string",
+    "event_duration": "string",
+    "conflict_detected": "boolean",
+    "alternative_slots": "string",
+    "confirmation_status": "string"
+  },
+  "example_response": {
+    "event_created": false,
+    "event_title": "Title of the calendar event",
+    "event_date": "Date of the appointment",
+    "event_time": "Time of the appointment",
+    "event_duration": "Duration of the appointment",
+    "conflict_detected": false,
+    "alternative_slots": "Suggested alternative time slots if conflict exists",
+    "confirmation_status": "Status: confirmed, pending, or conflict"
+  }
+}

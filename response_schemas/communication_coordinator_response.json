@@ -1,0 +1,28 @@
+{
+  "agent_name": "Communication Coordinator",
+  "agent_id": "69a36ead3dad68d04a05e756",
+  "description": "Orchestrates the drafting and scheduling workflow \u2014 routes customer/job details to sub-agents and aggregates a draft email + appointment summary for user review",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_subject": "string",
+    "email_body": "string",
+    "communication_type": "string",
+    "appointment_created": "boolean",
+    "appointment_date": "string",
+    "appointment_time": "string",
+    "appointment_status": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "email_subject": "The drafted email subject line",
+    "email_body": "The drafted email body content",
+    "communication_type": "Type of communication generated",
+    "appointment_created": false,
+    "appointment_date": "Appointment date if applicable",
+    "appointment_time": "Appointment time if applicable",
+    "appointment_status": "Appointment status: confirmed, pending, conflict, or N/A",
+    "summary": "Brief summary of all actions taken"
+  }
+}

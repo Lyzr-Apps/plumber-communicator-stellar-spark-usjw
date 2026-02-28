@@ -1,0 +1,70 @@
+{
+  "app_name": "PlumbComm Customer Communication Assistant",
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Customer & Job Details",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "manager_agent",
+        "type": "Agent",
+        "label": "Communication Coordinator",
+        "nodeCategory": "agent",
+        "agent_id": "69a36ead3dad68d04a05e756"
+      },
+      {
+        "id": "email_drafting_agent",
+        "type": "Agent",
+        "label": "Email Drafting Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a36e8bce2839b4041a40e4"
+      },
+      {
+        "id": "appointment_scheduler_agent",
+        "type": "Agent",
+        "label": "Appointment Scheduler Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a36e9bc46cc1fb2b57043a"
+      },
+      {
+        "id": "email_sender_agent",
+        "type": "Agent",
+        "label": "Email Sender Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a36ec529fc9c9afefea962"
+      },
+      {
+        "id": "reminder_agent",
+        "type": "Agent",
+        "label": "Reminder Agent",
+        "nodeCategory": "agent",
+        "agent_id": "69a36ec53b5e8b913b82c648"
+      },
+      {
+        "id": "scheduler_node",
+        "type": "Agent",
+        "label": "Scheduled: Daily at 8:00 AM ET",
+        "nodeCategory": "agent",
+        "schedule_id": "69a36ecd25d4d77f732f6144"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Communication Output",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      { "source": "input_node", "target": "manager_agent" },
+      { "source": "manager_agent", "target": "email_drafting_agent" },
+      { "source": "manager_agent", "target": "appointment_scheduler_agent" },
+      { "source": "manager_agent", "target": "output_node" },
+      { "source": "email_sender_agent", "target": "output_node" },
+      { "source": "scheduler_node", "target": "reminder_agent" },
+      { "source": "reminder_agent", "target": "output_node" }
+    ]
+  }
+}

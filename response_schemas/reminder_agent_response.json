@@ -1,0 +1,20 @@
+{
+  "agent_name": "Reminder Agent",
+  "agent_id": "69a36ec53b5e8b913b82c648",
+  "description": "Checks upcoming follow-up dates and automatically sends friendly reminder emails to customers",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "reminders_sent": "number",
+    "reminders_failed": "number",
+    "reminder_details": "string",
+    "next_check_date": "string"
+  },
+  "example_response": {
+    "reminders_sent": 0,
+    "reminders_failed": 0,
+    "reminder_details": "Details of each reminder sent including customer name and email",
+    "next_check_date": "When the next reminder check will occur"
+  }
+}

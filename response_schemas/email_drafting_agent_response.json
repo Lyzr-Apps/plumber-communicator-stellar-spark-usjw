@@ -1,0 +1,20 @@
+{
+  "agent_name": "Email Drafting Agent",
+  "agent_id": "69a36e8bce2839b4041a40e4",
+  "description": "Crafts friendly, professional email content for service estimates, appointment confirmations, or follow-ups based on job details and communication type selected",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_subject": "string",
+    "email_body": "string",
+    "communication_type": "string",
+    "tone_notes": "string"
+  },
+  "example_response": {
+    "email_subject": "The email subject line",
+    "email_body": "The full email body content",
+    "communication_type": "Type: estimate, confirmation, or follow-up",
+    "tone_notes": "Brief notes on the tone and approach used"
+  }
+}

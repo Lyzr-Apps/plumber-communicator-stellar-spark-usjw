@@ -1,0 +1,81 @@
+{
+  "app_name": "PlumbComm Customer Communication Assistant",
+  "agents": {
+    "email_drafting_agent": {
+      "agent_id": "69a36e8bce2839b4041a40e4",
+      "name": "Email Drafting Agent",
+      "type": "sub-agent",
+      "description": "Crafts friendly, professional email content for service estimates, appointment confirmations, or follow-ups based on job details and communication type selected",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "tools": [],
+      "response_schema_file": "response_schemas/email_drafting_agent_response.json"
+    },
+    "appointment_scheduler_agent": {
+      "agent_id": "69a36e9bc46cc1fb2b57043a",
+      "name": "Appointment Scheduler Agent",
+      "type": "sub-agent",
+      "description": "Creates calendar events for appointments, checks for free slots, and returns scheduling details to the Manager",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GOOGLECALENDAR_CREATE_EVENT", "GOOGLECALENDAR_FIND_FREE_SLOTS", "GOOGLECALENDAR_FIND_EVENT"],
+      "response_schema_file": "response_schemas/appointment_scheduler_agent_response.json"
+    },
+    "communication_coordinator": {
+      "agent_id": "69a36ead3dad68d04a05e756",
+      "name": "Communication Coordinator",
+      "type": "manager",
+      "description": "Orchestrates the drafting and scheduling workflow - routes customer/job details to sub-agents and aggregates a draft email + appointment summary for user review",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": [],
+      "managed_agents": [
+        "69a36e8bce2839b4041a40e4",
+        "69a36e9bc46cc1fb2b57043a"
+      ],
+      "response_schema_file": "response_schemas/communication_coordinator_response.json"
+    },
+    "email_sender_agent": {
+      "agent_id": "69a36ec529fc9c9afefea962",
+      "name": "Email Sender Agent",
+      "type": "independent",
+      "description": "Sends the approved email draft to the customer via Gmail after user reviews and confirms",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.2,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL", "GMAIL_CREATE_EMAIL_DRAFT"],
+      "response_schema_file": "response_schemas/email_sender_agent_response.json"
+    },
+    "reminder_agent": {
+      "agent_id": "69a36ec53b5e8b913b82c648",
+      "name": "Reminder Agent",
+      "type": "independent",
+      "description": "Checks upcoming follow-up dates and automatically sends friendly reminder emails to customers",
+      "provider": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tools": ["GMAIL_SEND_EMAIL"],
+      "response_schema_file": "response_schemas/reminder_agent_response.json"
+    }
+  },
+  "schedules": {
+    "reminder_daily_schedule": {
+      "schedule_id": "69a36ecd25d4d77f732f6144",
+      "agent_id": "69a36ec53b5e8b913b82c648",
+      "agent_name": "Reminder Agent",
+      "cron_expression": "0 8 * * *",
+      "timezone": "America/New_York",
+      "message": "Check all upcoming and overdue customer follow-ups. For each customer with a follow-up due today or overdue, send a friendly reminder email checking in on their recent plumbing service. Report all reminders sent.",
+      "is_active": false,
+      "description": "Daily at 8:00 AM Eastern Time"
+    }
+  }
+}

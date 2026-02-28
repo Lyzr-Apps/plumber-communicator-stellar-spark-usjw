@@ -1,0 +1,22 @@
+{
+  "agent_name": "Email Sender Agent",
+  "agent_id": "69a36ec529fc9c9afefea962",
+  "description": "Sends the approved email draft to the customer via Gmail after user reviews and confirms",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "email_sent": "boolean",
+    "recipient_email": "string",
+    "email_subject": "string",
+    "sent_timestamp": "string",
+    "error_message": "string"
+  },
+  "example_response": {
+    "email_sent": false,
+    "recipient_email": "The recipient email address",
+    "email_subject": "The subject of the sent email",
+    "sent_timestamp": "Timestamp when the email was sent",
+    "error_message": "Error message if sending failed"
+  }
+}
